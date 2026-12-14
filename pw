@@ -2,12 +2,13 @@
 # @zunder.name   Power
 # @zunder.prefix pw
 # @zunder.help pw — lock, log out, reboot, shut down
-import json, sys
+import json, shutil, sys
 q = (sys.argv[1] if len(sys.argv) > 1 else "").lower()
+LOGOUT = "niri msg action quit --skip-confirmation" if shutil.which("niri") else "umbriel msg session-quit skip-confirmation"
 ROWS = [
-    ("Lock", "lock screen", "", "noctalia msg session lock"),
-    ("Log out", "logout exit quit umbriel", "\U000f0343", "umbriel msg session-quit skip-confirmation"),
-    ("Reboot", "restart", "", "systemctl reboot"),
+    ("Lock", "lock screen", "", "noctalia msg session lock"),
+    ("Log out", "logout exit quit umbriel niri", "\U000f0343", LOGOUT),
+    ("Reboot", "restart", "", "systemctl reboot"),
     ("Shut down", "poweroff power off", "⏻", "systemctl poweroff"),
 ]
 for title, keywords, glyph, cmd in ROWS:
